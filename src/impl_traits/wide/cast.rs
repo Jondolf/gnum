@@ -1,6 +1,30 @@
 use crate::num::NumCast;
 use wide::*;
 
+macro_rules! u32_to_f32 {
+    ($src:ident, $signed:ident, $dst:ident, $v:expr) => {{
+        let value: $src = $v;
+        let high: $signed = bytemuck::cast(value >> 16);
+        let low: $signed = bytemuck::cast(value & <$src>::splat(0xffff));
+        high.round_float() * <$dst>::splat(65536.0) + low.round_float()
+    }};
+}
+
+macro_rules! f32_to_u32 {
+    ($src:ident, $dst:ident, $v:expr) => {{
+        let value: $src = $v;
+        let upper = value.simd_ge(<$src>::splat(2147483648.0));
+        let adjusted = upper.select(value - <$src>::splat(2147483648.0), value);
+        let converted: $dst = bytemuck::cast(adjusted.trunc_int());
+        let upper_bits: $dst = bytemuck::cast(upper);
+        let nonnegative: $dst = bytemuck::cast(value.simd_ge(<$src>::ZERO));
+        nonnegative.select(
+            converted | (upper_bits & <$dst>::splat(0x8000_0000)),
+            <$dst>::ZERO,
+        )
+    }};
+}
+
 /// Casts each lane of `$v` from `$src` to `$dst`, with the same semantics as `as`.
 macro_rules! cast_lanes {
     // Same-width signed/unsigned integer casts preserve the bit pattern.
@@ -101,6 +125,18 @@ macro_rules! cast_lanes {
     (i16x16 => $se:ty, i32x16 => $de:ty, $v:expr) => {
         i32x16::from($v)
     };
+    (i16x8 => $se:ty, f32x8 => $de:ty, $v:expr) => {
+        i32x8::from($v).round_float()
+    };
+    (u16x8 => $se:ty, f32x8 => $de:ty, $v:expr) => {
+        i32x8::from_u16x8($v).round_float()
+    };
+    (i16x16 => $se:ty, f32x16 => $de:ty, $v:expr) => {
+        i32x16::from($v).round_float()
+    };
+    (u16x16 => $se:ty, f32x16 => $de:ty, $v:expr) => {
+        bytemuck::cast::<u32x16, i32x16>(u32x16::from($v)).round_float()
+    };
     (u16x16 => $se:ty, u32x16 => $de:ty, $v:expr) => {
         u32x16::from($v)
     };
@@ -128,6 +164,16 @@ macro_rules! cast_lanes {
     (u32x8 => $se:ty, u16x8 => $de:ty, $v:expr) => {
         bytemuck::cast(i16x8::from_i32x8_truncate(bytemuck::cast($v)))
     };
+    (f32x8 => $se:ty, i16x8 => $de:ty, $v:expr) => {
+        i16x8::from_i32x8_saturate($v.trunc_int())
+    };
+    (f32x8 => $se:ty, u16x8 => $de:ty, $v:expr) => {{
+        let truncated = $v
+            .trunc_int()
+            .max(i32x8::ZERO)
+            .min(i32x8::splat(u16::MAX as i32));
+        bytemuck::cast(i16x8::from_i32x8_truncate(truncated))
+    }};
     // Float-to-int casts truncate the float to an integer.
     (f32x4 => $se:ty, i32x4 => $de:ty, $v:expr) => {
         $v.trunc_int()
@@ -146,6 +192,15 @@ macro_rules! cast_lanes {
     };
     (f64x8 => $se:ty, i64x8 => $de:ty, $v:expr) => {
         $v.trunc_int()
+    };
+    (f32x4 => $se:ty, u32x4 => $de:ty, $v:expr) => {
+        f32_to_u32!(f32x4, u32x4, $v)
+    };
+    (f32x8 => $se:ty, u32x8 => $de:ty, $v:expr) => {
+        f32_to_u32!(f32x8, u32x8, $v)
+    };
+    (f32x16 => $se:ty, u32x16 => $de:ty, $v:expr) => {
+        f32_to_u32!(f32x16, u32x16, $v)
     };
     // Int-to-float casts round the integer to the nearest representable float,
     // with ties rounding to even.
@@ -173,6 +228,15 @@ macro_rules! cast_lanes {
     };
     (i32x8 => $se:ty, f64x8 => $de:ty, $v:expr) => {
         f64x8::from_i32x8($v)
+    };
+    (u32x4 => $se:ty, f32x4 => $de:ty, $v:expr) => {
+        u32_to_f32!(u32x4, i32x4, f32x4, $v)
+    };
+    (u32x8 => $se:ty, f32x8 => $de:ty, $v:expr) => {
+        u32_to_f32!(u32x8, i32x8, f32x8, $v)
+    };
+    (u32x16 => $se:ty, f32x16 => $de:ty, $v:expr) => {
+        u32_to_f32!(u32x16, i32x16, f32x16, $v)
     };
     // Fall back to casting each lane individually.
     ($src:ident => $se:ty, $dst:ident => $de:ty, $v:expr) => {
