@@ -83,7 +83,7 @@ fn exponent_bits<T: Float>() -> Bits<T> {
 #[inline(always)]
 fn exp_hi<T: Float>() -> T {
     if <T::Bits as Int>::BITS == 32 {
-        T::from_f32(88.722839)
+        T::from_f32(f32::from_bits(0x42b1_7217))
     } else {
         T::from_f64(709.782712893384)
     }
@@ -194,6 +194,9 @@ pub(crate) fn exp<T: Float>(x: T) -> T {
     // such that e^x = 2^q * e^r.
     let q = (x * T::LOG2_E).round();
 
+    // Discarded lanes must not overflow the exponent arithmetic.
+    let q = q.abs().num_le(k::<T>(2048.0)).select(q, T::ZERO);
+
     // Cody–Waite reduction: subtract q * ln(2) with ln(2) given as two constants
     // so each q * c is exact and no low-order bits of r are lost to cancellation.
     let mut r = q * -k::<T>(LN_2_UPPER) + x;
@@ -211,7 +214,13 @@ pub(crate) fn exp<T: Float>(x: T) -> T {
     u = (r * r) * u + r + T::ONE;
 
     // Undo the reduction: e^x = 2^q * e^r.
-    let mut result = pow2i::<T>(q.to_int()) * u;
+    // Split the final power of two so the scale cannot overflow before the product.
+    let large = q.num_ge(k::<T>(T::MAX_EXP as f64));
+    let scale = pow2i::<T>((q - large.select(T::ONE, T::ZERO)).to_int());
+    let mut result = scale * u;
+
+    // At this magnitude, multiplying by 2^1 rounds away from the max finite value.
+    result = large.select(NumOrd::min_fast(result + result, T::MAX), result);
 
     // Above EXP_HI, the result overflows to +inf.
     result = x.num_gt(exp_hi::<T>()).select(T::INFINITY, result);
@@ -231,6 +240,9 @@ pub(crate) fn expm1<T: Float>(x: T) -> T {
     // Same split and Cody–Waite reduction as `exp`.
     let q = (x * T::LOG2_E).round();
 
+    // Discarded lanes must not overflow the exponent arithmetic.
+    let q = q.abs().num_le(k::<T>(2048.0)).select(q, T::ZERO);
+
     let mut r = q * -k::<T>(LN_2_UPPER) + x;
     r = q * -k::<T>(LN_2_LOWER) + r;
 
@@ -248,8 +260,12 @@ pub(crate) fn expm1<T: Float>(x: T) -> T {
     u = (r * r) * u + r;
 
     // Undo the reduction: e^x - 1 = 2^q * (e^r - 1) + (2^q - 1).
-    let two_q = pow2i::<T>(q.to_int());
+    let large = q.num_ge(k::<T>(T::MAX_EXP as f64));
+    let two_q = pow2i::<T>((q - large.select(T::ONE, T::ZERO)).to_int());
     let mut result = two_q * u + (two_q - T::ONE);
+
+    // At this magnitude, subtracting one rounds away.
+    result = large.select(NumOrd::min_fast(result + result, T::MAX), result);
 
     // Above EXP_HI, the result overflows to +inf.
     result = x.num_gt(exp_hi::<T>()).select(T::INFINITY, result);

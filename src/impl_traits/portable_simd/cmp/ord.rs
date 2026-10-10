@@ -1,4 +1,4 @@
-use crate::cmp::NumOrd;
+use crate::{cmp::NumOrd, simd::Select};
 use core::simd::{Mask, Simd, num::SimdFloat};
 
 macro_rules! impl_num_ord_simd_int {
@@ -74,12 +74,12 @@ macro_rules! impl_num_ord_simd_float {
 
                  #[inline]
                  fn min(self, other: Self) -> Self {
-                     SimdFloat::simd_min(self, other)
+                     (self.num_lt(other) | SimdFloat::is_nan(other)).select(self, other)
                  }
 
                  #[inline]
                  fn max(self, other: Self) -> Self {
-                     SimdFloat::simd_max(self, other)
+                     (self.num_gt(other) | SimdFloat::is_nan(other)).select(self, other)
                  }
 
                  #[inline]

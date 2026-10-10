@@ -52,7 +52,7 @@ macro_rules! impl_div_rem_euclid_real_simd {
                 #[inline]
                 fn div_euclid(self, rhs: Self) -> Self {
                     let q = Real::trunc(self / rhs);
-                    let r = self - q * rhs;
+                    let r = self % rhs;
 
                     let mask = r.num_lt(Self::ZERO);
                     let correction = Signed::signum(rhs);
