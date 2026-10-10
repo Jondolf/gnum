@@ -24,6 +24,10 @@ pub trait SimdElement<const N: usize>:
     /// The type of the integer representation of the mask type.
     type MaskInt: gnum::num::Int + gnum::num::Signed;
 
+    /// The unsigned integer element type used for indices.
+    type IndexElement: SimdElement<N, MaskInt = Self::MaskInt, Vector: gnum::num::Num + gnum::cmp::NumEq>
+        + gnum::num::NumCast<usize>;
+
     /// The backend mask type.
     type Mask: fmt::Debug
         + MaskCast<Int = Self::MaskInt>

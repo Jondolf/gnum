@@ -95,6 +95,11 @@ macro_rules! impl_int_simd {
                 const BITS: u32 = <$int>::BITS;
 
                 #[inline]
+                fn from_i32(value: i32) -> Self {
+                    Self::splat(value as $int)
+                }
+
+                #[inline]
                 fn count_ones(self) -> Self::Unsigned {
                     SimdInt::count_ones(self)
                 }
@@ -282,6 +287,11 @@ macro_rules! impl_uint_simd {
                 type Signed = Simd<$int, N>;
 
                 const BITS: u32 = <$uint>::BITS;
+
+                #[inline]
+                fn from_i32(value: i32) -> Self {
+                    Self::splat(value as $uint)
+                }
 
                 #[inline]
                 fn count_ones(self) -> Self::Unsigned {

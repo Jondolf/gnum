@@ -42,6 +42,11 @@ macro_rules! impl_int {
                 const BITS: u32 = <$elem>::BITS;
 
                 #[inline]
+                fn from_i32(value: i32) -> Self {
+                    Self::splat(value as $elem)
+                }
+
+                #[inline]
                 fn count_ones(self) -> Self::Unsigned {
                     map_lanes_to!($usimd, self, |x: $elem| x.count_ones() as $uelem)
                 }

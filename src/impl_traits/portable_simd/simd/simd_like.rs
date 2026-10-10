@@ -11,6 +11,7 @@ where
     const LANES: usize = N;
     type Element = T;
     type Bool = core::simd::Mask<T::Mask, N>;
+    type Index = <Simd<T::Mask, N> as Int>::Unsigned;
     type Array = [T; N];
 
     #[inline]
@@ -52,6 +53,7 @@ where
     const LANES: usize = N;
     type Element = bool;
     type Bool = Self;
+    type Index = <Simd<T, N> as Int>::Unsigned;
     type Array = [bool; N];
 
     #[inline]

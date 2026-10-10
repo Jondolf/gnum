@@ -1,6 +1,7 @@
 use crate::{
     cmp::NumOrd,
-    num::{Int, Num, Signed},
+    num::{Int, Num, NumCast, Signed},
+    simd::SelectIndex,
 };
 
 /// Basic mathematical constants for [`Real`] number types such as [`f32`] and [`f64`].
@@ -89,9 +90,9 @@ impl_real_constants!(f32, f64);
 /// A trait for [real number] types such as [`f32`] and [`f64`].
 ///
 /// [real number]: https://en.wikipedia.org/wiki/Real_number
-pub trait Real: Num + Signed + RealConstants + NumOrd {
+pub trait Real: Num + Signed + RealConstants + NumOrd + SelectIndex {
     /// The integer type associated with this real number type.
-    type I32: Int;
+    type I32: Int + NumCast<Self>;
 
     /// Creates a real number from an [`f32`] value.
     #[must_use = "this returns the result of the operation, without modifying the original"]

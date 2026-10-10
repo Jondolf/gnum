@@ -31,6 +31,11 @@ where
     const BITS: u32 = <BackendVector<T, N> as Int>::BITS;
 
     #[inline]
+    fn from_i32(value: i32) -> Self {
+        Self::from_inner(<BackendVector<T, N> as Int>::from_i32(value))
+    }
+
+    #[inline]
     fn count_ones(self) -> Self::Unsigned {
         Simd::from_inner(self.0.count_ones())
     }

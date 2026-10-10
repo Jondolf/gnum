@@ -37,6 +37,7 @@ and provides traits like the following for lane-wise abstractions:
 - `NumEq` for a lane-wise generalization of `PartialEq`/`Eq`
 - `NumOrd` for a lane-wise generalization of `PartialOrd`/`Ord`
 - `Select` for choosing elements from two SIMD-like values using a mask
+- `SelectIndex` for choosing elements from SIMD-like values per lane by index, with a fallback
 - `NumCast` for casting between numeric types with the semantics of the `as` operator
 
 More SIMD-specific traits include:

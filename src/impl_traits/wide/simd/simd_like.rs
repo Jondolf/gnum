@@ -1,4 +1,7 @@
-use crate::simd::SimdLike;
+use crate::{
+    num::Int,
+    simd::{MaskCast, SimdLike},
+};
 use wide::*;
 
 macro_rules! impl_simd_like {
@@ -8,6 +11,7 @@ macro_rules! impl_simd_like {
                 const LANES: usize = $lanes;
                 type Element = $elem;
                 type Bool = Self;
+                type Index = <<Self as MaskCast>::Int as Int>::Unsigned;
                 type Array = [$elem; $lanes];
 
                 #[inline]

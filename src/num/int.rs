@@ -37,6 +37,10 @@ pub trait Int:
     /// ```
     const BITS: u32;
 
+    /// Creates an integer from an [`i32`] value.
+    #[must_use = "this returns an integer value"]
+    fn from_i32(value: i32) -> Self;
+
     /// Returns the number of ones in the binary representation of `self`.
     ///
     /// # Example
@@ -409,6 +413,11 @@ macro_rules! impl_int {
                 type Signed = $sint;
 
                 const BITS: u32 = <$int>::BITS;
+
+                #[inline]
+                fn from_i32(value: i32) -> Self {
+                    value as $int
+                }
 
                 #[inline]
                 fn count_ones(self) -> Self::Unsigned {

@@ -3,7 +3,7 @@ use crate::backend::RealElement;
 use crate::{Mask, Simd, SimdElement};
 use gnum::{
     cmp::NumOrd,
-    num::{Float, Int, Real, RealConstants, Signed},
+    num::{Float, Int, NumCast, Real, RealConstants, Signed},
 };
 
 impl<T, const N: usize> RealConstants for Simd<T, N>
@@ -62,9 +62,10 @@ type RealI32<T, const N: usize> = <T as RealElement<N>>::I32Element;
 impl<T, const N: usize> Real for Simd<T, N>
 where
     T: RealElement<N>,
-    Self: Signed + NumOrd<Bool = Mask<T, N>>,
+    Self: Signed + NumOrd<Bool = Mask<T, N>, Index = Simd<T::IndexElement, N>>,
     Simd<RealI32<T, N>, N>: Int,
     BackendVector<T, N>: Real<I32 = BackendVector<RealI32<T, N>, N>>,
+    BackendVector<RealI32<T, N>, N>: NumCast<BackendVector<T, N>>,
 {
     type I32 = Simd<RealI32<T, N>, N>;
 

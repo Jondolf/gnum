@@ -1,4 +1,4 @@
-use crate::simd::MaskCast;
+use crate::{cmp::NumEq, num::Num, simd::MaskCast};
 
 use super::{MaskLike, Select};
 
@@ -17,6 +17,9 @@ pub trait SimdLike: Sized {
 
     /// Type of the result of comparing two SIMD values like `self`.
     type Bool: MaskLike + MaskCast + Select<Self>;
+
+    /// Type of the per-lane index for this SIMD value.
+    type Index: Num + NumEq;
 
     /// The array of lanes backing this SIMD value.
     ///
@@ -116,6 +119,7 @@ macro_rules! impl_simd_value_scalar {
                 const LANES: usize = 1;
                 type Element = Self;
                 type Bool = bool;
+                type Index = usize;
                 type Array = [Self; 1];
 
                 #[inline]
@@ -164,6 +168,7 @@ impl SimdLike for bool {
     const LANES: usize = 1;
     type Element = Self;
     type Bool = Self;
+    type Index = usize;
     type Array = [Self; 1];
 
     #[inline]
