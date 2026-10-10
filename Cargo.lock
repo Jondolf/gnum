@@ -13,7 +13,7 @@ dependencies = [
 
 [[package]]
 name = "gimd"
-version = "0.1.0-alpha.1"
+version = "0.1.0-alpha.2"
 dependencies = [
  "bytemuck",
  "gnum",
@@ -23,7 +23,7 @@ dependencies = [
 
 [[package]]
 name = "gnum"
-version = "0.1.0-alpha.1"
+version = "0.1.0-alpha.2"
 dependencies = [
  "gnum",
  "wide",
