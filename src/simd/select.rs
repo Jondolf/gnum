@@ -13,8 +13,8 @@ pub trait Select<T>: MaskLike {
 }
 
 impl<T> Select<T> for bool {
-    #[inline]
+    #[inline(always)]
     fn select(self, true_values: T, false_values: T) -> T {
-        if self { true_values } else { false_values }
+        core::hint::select_unpredictable(self, true_values, false_values)
     }
 }
