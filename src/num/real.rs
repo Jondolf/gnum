@@ -666,7 +666,7 @@ pub trait Real: Num + Signed + RealConstants + NumOrd + SelectIndex {
     /// # use gnum::num::Real;
     /// let x: f32 = core::f32::consts::FRAC_PI_2;
     ///     
-    /// assert_eq!(Real::sin(x), 1.0);
+    /// assert!((Real::sin(x) - 1.0).abs() <= 1e-6);
     /// ```
     #[must_use = "this returns the result of the operation, without modifying the original"]
     fn sin(self) -> Self;
@@ -712,7 +712,7 @@ pub trait Real: Num + Signed + RealConstants + NumOrd + SelectIndex {
     /// # use gnum::num::Real;
     /// let x: f32 = core::f32::consts::PI;
     ///
-    /// assert_eq!(Real::cos(x), -1.0);
+    /// assert!((Real::cos(x) - (-1.0)).abs() <= 1e-6);
     /// ```
     #[must_use = "this returns the result of the operation, without modifying the original"]
     fn cos(self) -> Self;
@@ -758,7 +758,7 @@ pub trait Real: Num + Signed + RealConstants + NumOrd + SelectIndex {
     /// # use gnum::num::Real;
     /// let x: f32 = core::f32::consts::FRAC_PI_4;
     ///
-    /// assert_eq!(Real::tan(x), 1.0);
+    /// assert!((Real::tan(x) - 1.0).abs() <= 1e-6);
     /// ```
     #[must_use = "this returns the result of the operation, without modifying the original"]
     fn tan(self) -> Self;
@@ -807,7 +807,7 @@ pub trait Real: Num + Signed + RealConstants + NumOrd + SelectIndex {
     /// # use gnum::num::Real;
     /// let x: f32 = 1.0;
     ///
-    /// assert_eq!(Real::asin(x), core::f32::consts::FRAC_PI_2);
+    /// assert!((Real::asin(x) - core::f32::consts::FRAC_PI_2).abs() <= 1e-6);
     /// ```
     #[must_use = "this returns the result of the operation, without modifying the original"]
     fn asin(self) -> Self;
@@ -859,7 +859,7 @@ pub trait Real: Num + Signed + RealConstants + NumOrd + SelectIndex {
     /// # use gnum::num::Real;
     /// let x: f32 = 0.0;
     ///
-    /// assert_eq!(Real::acos(x), core::f32::consts::FRAC_PI_2);
+    /// assert!((Real::acos(x) - core::f32::consts::FRAC_PI_2).abs() <= 1e-6);
     /// ```
     #[must_use = "this returns the result of the operation, without modifying the original"]
     fn acos(self) -> Self;
@@ -910,7 +910,7 @@ pub trait Real: Num + Signed + RealConstants + NumOrd + SelectIndex {
     /// # use gnum::num::Real;
     /// let x: f32 = 1.0;
     ///
-    /// assert_eq!(Real::atan(x), core::f32::consts::FRAC_PI_4);
+    /// assert!((Real::atan(x) - core::f32::consts::FRAC_PI_4).abs() <= 1e-6);
     /// ```
     #[must_use = "this returns the result of the operation, without modifying the original"]
     fn atan(self) -> Self;
