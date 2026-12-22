@@ -100,14 +100,14 @@ pub trait OptionLike<T>: Sized {
     /// and the corresponding lane of `default` if the lane is `None`.
     fn unwrap_or(self, default: T) -> T
     where
-        Self::Mask: Select<T>;
+        T: Select<Self::Mask>;
 
     /// Returns the contained `Some` value or computes it from a closure.
     ///
     /// Note that `f` may be called even if every lane is `Some`.
     fn unwrap_or_else(self, f: impl FnOnce() -> T) -> T
     where
-        Self::Mask: Select<T>;
+        T: Select<Self::Mask>;
 
     /// Returns the contained `Some` value or a default.
     ///
@@ -115,8 +115,7 @@ pub trait OptionLike<T>: Sized {
     /// and the corresponding lane of [`T::default()`](Default::default) if the lane is `None`.
     fn unwrap_or_default(self) -> T
     where
-        T: Default,
-        Self::Mask: Select<T>;
+        T: Default + Select<Self::Mask>;
 
     /// Maps an option of `T` to an option of `U` by applying a function to a contained value,
     /// preserving the `None` lanes.
@@ -130,7 +129,7 @@ pub trait OptionLike<T>: Sized {
     /// Note that `f` may be called even if every lane is `None`.
     fn map_or<U>(self, default: U, f: impl FnOnce(T) -> U) -> U
     where
-        Self::Mask: Select<U>;
+        U: Select<Self::Mask>;
 
     /// Computes a default function result for `None` lanes,
     /// or applies a different function to the contained value for `Some` lanes.
@@ -138,7 +137,7 @@ pub trait OptionLike<T>: Sized {
     /// Note that both `default` and `f` may be called regardless of which lanes are `Some`.
     fn map_or_else<U>(self, default: impl FnOnce() -> U, f: impl FnOnce(T) -> U) -> U
     where
-        Self::Mask: Select<U>;
+        U: Select<Self::Mask>;
 
     /// Returns `None` for lanes where `self` is `None`, and `optb` otherwise.
     fn and<U>(
@@ -167,7 +166,7 @@ pub trait OptionLike<T>: Sized {
     /// Returns `self` for lanes where it contains a value, and `optb` otherwise.
     fn or(self, optb: Self) -> Self
     where
-        Self::Mask: Select<T>;
+        T: Select<Self::Mask>;
 
     /// Returns `self` for lanes where it contains a value, and otherwise calls `f`
     /// and returns the result.
@@ -175,13 +174,13 @@ pub trait OptionLike<T>: Sized {
     /// Note that `f` may be called even if every lane is `Some`.
     fn or_else(self, f: impl FnOnce() -> Self) -> Self
     where
-        Self::Mask: Select<T>;
+        T: Select<Self::Mask>;
 
     /// Returns `Some` for lanes where exactly one of `self` and `optb` is `Some`,
     /// and `None` otherwise.
     fn xor(self, optb: Self) -> Self
     where
-        Self::Mask: Select<T>;
+        T: Select<Self::Mask>;
 
     /// Zips `self` with another option.
     ///

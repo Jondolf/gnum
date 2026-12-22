@@ -17,7 +17,6 @@ macro_rules! simd_element {
                 Simd<$mask, N>: Int + Signed,
                 Mask<$mask, N>: core::fmt::Debug
                     + MaskCast<Int = Simd<$mask, N>>
-                    + Select<Simd<$element, N>>
                     + Select<Mask<$mask, N>>,
             {
                 type Vector = Simd<$element, N>;

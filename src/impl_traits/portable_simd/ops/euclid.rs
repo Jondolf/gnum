@@ -4,7 +4,7 @@ use crate::{
         Real, Signed, Zero,
         ops::{DivEuclid, RemEuclid},
     },
-    simd::Select,
+    simd::MaskLike,
 };
 use core::simd::Simd;
 

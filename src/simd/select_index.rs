@@ -1,7 +1,7 @@
 use crate::{
     cmp::NumEq,
     num::{Num, NumCast, One, Zero},
-    simd::{MaskCast, Select, SimdLike},
+    simd::{MaskCast, MaskLike, SimdLike},
 };
 
 /// Choose one of several values for each element of a vector using an index.
@@ -17,7 +17,7 @@ pub trait SelectIndex: SimdLike {
     /// If an index is outside `0..N`, this chooses the corresponding lane of `fallback`.
     /// If `values` is empty, `fallback` is returned.
     ///
-    /// This is equivalent to a chain of [`Select::select`] calls.
+    /// This is equivalent to a chain of [`MaskLike::select`] calls.
     ///
     /// # Panics
     ///

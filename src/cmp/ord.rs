@@ -1,5 +1,5 @@
 use super::NumEq;
-use crate::simd::Select;
+use crate::simd::MaskLike;
 
 /// Element-wise ordering comparisons for numeric types.
 ///

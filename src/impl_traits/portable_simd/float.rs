@@ -1,6 +1,6 @@
 use crate::cmp::NumOrd;
 use crate::num::{Float, Real, RealConstants, Signed, round::RoundOps};
-use crate::simd::Select;
+use crate::simd::MaskLike;
 use core::simd::{
     Simd, SimdElement,
     cmp::{SimdPartialEq, SimdPartialOrd},

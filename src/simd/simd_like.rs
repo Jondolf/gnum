@@ -8,7 +8,7 @@ use super::{MaskLike, Select};
 /// in generic code that can work with both scalar and SIMD types in an [AoSoA] setting.
 ///
 /// [AoSoA]: https://en.wikipedia.org/wiki/AoS_and_SoA
-pub trait SimdLike: Sized {
+pub trait SimdLike: Sized + Select<<Self as SimdLike>::Mask> {
     /// The number of lanes of this SIMD value.
     const LANES: usize;
 
@@ -16,7 +16,7 @@ pub trait SimdLike: Sized {
     type Element: SimdLike<Element = Self::Element, Mask = bool>;
 
     /// Type of the result of comparing two SIMD values like `self`.
-    type Mask: MaskLike + MaskCast + Select<Self>;
+    type Mask: MaskLike + MaskCast;
 
     /// Type of the per-lane index for this SIMD value.
     type Index: Num + NumEq;

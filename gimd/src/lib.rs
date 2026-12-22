@@ -439,9 +439,9 @@ impl<T: SimdElement<N>, const N: usize> Mask<T, N> {
     #[must_use]
     pub fn select<V>(self, true_values: V, false_values: V) -> V
     where
-        Self: gnum::simd::Select<V>,
+        V: gnum::simd::Select<Self>,
     {
-        gnum::simd::Select::select(self, true_values, false_values)
+        V::select(self, true_values, false_values)
     }
 }
 

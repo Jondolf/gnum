@@ -24,10 +24,7 @@ pub trait SimdElement<const N: usize>:
         + SimdLike<Element = Self, Mask = Self::VectorMask, Array = [Self; N]>;
 
     /// The backend mask type.
-    type VectorMask: fmt::Debug
-        + MaskCast<Int = Self::VectorMaskInt>
-        + Select<Self::Vector>
-        + Select<Self::VectorMask>;
+    type VectorMask: fmt::Debug + MaskCast<Int = Self::VectorMaskInt> + Select<Self::VectorMask>;
 
     /// The type of the integer representation of the mask type.
     type VectorMaskInt: gnum::num::Int + gnum::num::Signed;

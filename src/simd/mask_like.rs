@@ -1,6 +1,6 @@
 use core::ops::{BitAnd, BitOr, BitXor, Not};
 
-use super::OptionLike;
+use super::{OptionLike, Select};
 
 /// Base trait for mask-like types used in conditional logic.
 ///
@@ -72,6 +72,27 @@ pub trait MaskLike:
     /// Returns `true` if any bit in the mask is set (`true`), and `false` otherwise.
     #[must_use = "method returns a new bool and does not mutate the original value"]
     fn any(self) -> bool;
+
+    /// Choose elements from two values using this mask.
+    ///
+    /// For each element in the mask, choose the corresponding element from `true_values` if
+    /// that element mask is true, and `false_values` if that element mask is false.
+    ///
+    /// This is equivalent to [`T::select(self, true_values, false_values)`](Select::select).
+    ///
+    /// # Example
+    ///
+    /// ```
+    /// use gnum::simd::MaskLike;
+    ///
+    /// assert_eq!(true.select(1.0_f32, 2.0), 1.0);
+    /// assert_eq!(false.select(1.0_f32, 2.0), 2.0);
+    /// ```
+    #[inline(always)]
+    #[must_use = "method returns a new value and does not mutate the original inputs"]
+    fn select<T: Select<Self>>(self, true_values: T, false_values: T) -> T {
+        T::select(self, true_values, false_values)
+    }
 }
 
 impl MaskLike for bool {

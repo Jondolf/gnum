@@ -26,7 +26,7 @@
 use crate::{
     cmp::NumOrd,
     num::{Float, Int, Real},
-    simd::Select,
+    simd::MaskLike,
 };
 
 /// Negates `x` when the integer nearest to `q` is odd, applying the odd-quadrant sign.

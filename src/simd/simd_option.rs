@@ -313,7 +313,7 @@ impl<T, M: MaskLike> SimdOption<T, M> {
     /// # #[cfg(feature = "portable_simd")]
     /// # {
     /// use core::simd::{f32x4, mask32x4};
-    /// use gnum::simd::{Select, SimdOption};
+    /// use gnum::simd::{MaskLike, SimdOption};
     ///
     /// let mut x = SimdOption::new(f32x4::splat(2.0), mask32x4::from_array([true, false, true, false]));
     /// let (value, mask) = x.as_mut().into_parts();
@@ -448,7 +448,7 @@ impl<T, M: MaskLike> SimdOption<T, M> {
     #[inline]
     pub fn unwrap_or(self, default: T) -> T
     where
-        M: Select<T>,
+        T: Select<M>,
     {
         self.mask.select(self.value, default)
     }
@@ -474,7 +474,7 @@ impl<T, M: MaskLike> SimdOption<T, M> {
     #[inline]
     pub fn unwrap_or_else(self, f: impl FnOnce() -> T) -> T
     where
-        M: Select<T>,
+        T: Select<M>,
     {
         self.mask.select(self.value, f())
     }
@@ -500,8 +500,7 @@ impl<T, M: MaskLike> SimdOption<T, M> {
     #[inline]
     pub fn unwrap_or_default(self) -> T
     where
-        T: Default,
-        M: Select<T>,
+        T: Default + Select<M>,
     {
         self.mask.select(self.value, T::default())
     }
@@ -562,7 +561,7 @@ impl<T, M: MaskLike> SimdOption<T, M> {
     #[inline]
     pub fn map_or<U>(self, default: U, f: impl FnOnce(T) -> U) -> U
     where
-        M: Select<U>,
+        U: Select<M>,
     {
         self.mask.select(f(self.value), default)
     }
@@ -592,7 +591,7 @@ impl<T, M: MaskLike> SimdOption<T, M> {
     #[inline]
     pub fn map_or_else<U>(self, default: impl FnOnce() -> U, f: impl FnOnce(T) -> U) -> U
     where
-        M: Select<U>,
+        U: Select<M>,
     {
         self.mask.select(f(self.value), default())
     }
@@ -754,7 +753,7 @@ impl<T, M: MaskLike> SimdOption<T, M> {
     #[inline]
     pub fn or(self, optb: Self) -> Self
     where
-        M: Select<T>,
+        T: Select<M>,
     {
         Self {
             value: self.mask.select(self.value, optb.value),
@@ -787,7 +786,7 @@ impl<T, M: MaskLike> SimdOption<T, M> {
     #[inline]
     pub fn or_else(self, f: impl FnOnce() -> Self) -> Self
     where
-        M: Select<T>,
+        T: Select<M>,
     {
         self.or(f())
     }
@@ -814,7 +813,7 @@ impl<T, M: MaskLike> SimdOption<T, M> {
     #[inline]
     pub fn xor(self, optb: Self) -> Self
     where
-        M: Select<T>,
+        T: Select<M>,
     {
         Self {
             value: self.mask.select(self.value, optb.value),
@@ -878,8 +877,7 @@ impl<T, M: MaskLike> SimdOption<T, M> {
     #[inline]
     pub fn get_or_insert(&mut self, value: T) -> &mut T
     where
-        T: Copy,
-        M: Select<T>,
+        T: Copy + Select<M>,
     {
         self.value = self.mask.select(self.value, value);
         self.mask = M::TRUE;
@@ -907,8 +905,7 @@ impl<T, M: MaskLike> SimdOption<T, M> {
     #[inline]
     pub fn get_or_insert_default(&mut self) -> &mut T
     where
-        T: Copy + Default,
-        M: Select<T>,
+        T: Copy + Default + Select<M>,
     {
         self.get_or_insert(T::default())
     }
@@ -937,8 +934,7 @@ impl<T, M: MaskLike> SimdOption<T, M> {
     #[inline]
     pub fn get_or_insert_with(&mut self, f: impl FnOnce() -> T) -> &mut T
     where
-        T: Copy,
-        M: Select<T>,
+        T: Copy + Select<M>,
     {
         self.get_or_insert(f())
     }
@@ -1316,7 +1312,7 @@ impl<T, M: MaskLike<Option<T> = Self>> OptionLike<T> for SimdOption<T, M> {
     #[inline(always)]
     fn unwrap_or(self, default: T) -> T
     where
-        M: Select<T>,
+        T: Select<M>,
     {
         SimdOption::unwrap_or(self, default)
     }
@@ -1324,7 +1320,7 @@ impl<T, M: MaskLike<Option<T> = Self>> OptionLike<T> for SimdOption<T, M> {
     #[inline(always)]
     fn unwrap_or_else(self, f: impl FnOnce() -> T) -> T
     where
-        M: Select<T>,
+        T: Select<M>,
     {
         SimdOption::unwrap_or_else(self, f)
     }
@@ -1332,8 +1328,7 @@ impl<T, M: MaskLike<Option<T> = Self>> OptionLike<T> for SimdOption<T, M> {
     #[inline(always)]
     fn unwrap_or_default(self) -> T
     where
-        T: Default,
-        M: Select<T>,
+        T: Default + Select<M>,
     {
         SimdOption::unwrap_or_default(self)
     }
@@ -1346,7 +1341,7 @@ impl<T, M: MaskLike<Option<T> = Self>> OptionLike<T> for SimdOption<T, M> {
     #[inline(always)]
     fn map_or<U>(self, default: U, f: impl FnOnce(T) -> U) -> U
     where
-        M: Select<U>,
+        U: Select<M>,
     {
         SimdOption::map_or(self, default, f)
     }
@@ -1354,7 +1349,7 @@ impl<T, M: MaskLike<Option<T> = Self>> OptionLike<T> for SimdOption<T, M> {
     #[inline(always)]
     fn map_or_else<U>(self, default: impl FnOnce() -> U, f: impl FnOnce(T) -> U) -> U
     where
-        M: Select<U>,
+        U: Select<M>,
     {
         SimdOption::map_or_else(self, default, f)
     }
@@ -1378,7 +1373,7 @@ impl<T, M: MaskLike<Option<T> = Self>> OptionLike<T> for SimdOption<T, M> {
     #[inline(always)]
     fn or(self, optb: Self) -> Self
     where
-        M: Select<T>,
+        T: Select<M>,
     {
         SimdOption::or(self, optb)
     }
@@ -1386,7 +1381,7 @@ impl<T, M: MaskLike<Option<T> = Self>> OptionLike<T> for SimdOption<T, M> {
     #[inline(always)]
     fn or_else(self, f: impl FnOnce() -> Self) -> Self
     where
-        M: Select<T>,
+        T: Select<M>,
     {
         SimdOption::or_else(self, f)
     }
@@ -1394,7 +1389,7 @@ impl<T, M: MaskLike<Option<T> = Self>> OptionLike<T> for SimdOption<T, M> {
     #[inline(always)]
     fn xor(self, optb: Self) -> Self
     where
-        M: Select<T>,
+        T: Select<M>,
     {
         SimdOption::xor(self, optb)
     }

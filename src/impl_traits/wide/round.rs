@@ -2,7 +2,7 @@
 
 use crate::cmp::NumEq;
 use crate::num::{Num, round::RoundOps};
-use crate::simd::Select;
+use crate::simd::{MaskLike, Select};
 use wide::*;
 
 #[allow(unused_imports, reason = "used on targets without hardware rounding")]
@@ -17,7 +17,6 @@ use crate::simd::MaskCast;
 fn quiet_nan<T>(original: T, rounded: T) -> T
 where
     T: Num + NumEq,
-    T::Mask: Select<T>,
 {
     original
         .num_ne(original)

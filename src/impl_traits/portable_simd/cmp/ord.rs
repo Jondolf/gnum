@@ -1,4 +1,4 @@
-use crate::{cmp::NumOrd, simd::Select};
+use crate::{cmp::NumOrd, simd::MaskLike};
 use core::simd::{Mask, Simd, num::SimdFloat};
 
 macro_rules! impl_num_ord_simd_int {

@@ -2,7 +2,7 @@
 use crate::num::One;
 use crate::{
     num::{Int, Zero},
-    simd::Select,
+    simd::MaskLike,
 };
 use core::simd::{
     Simd,

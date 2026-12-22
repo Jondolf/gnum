@@ -6,8 +6,8 @@ macro_rules! impl_select {
         $(
             impl Select<$simd> for $simd {
                 #[inline]
-                fn select(self, true_values: $simd, false_values: $simd) -> $simd {
-                    self.select(true_values, false_values)
+                fn select(mask: $simd, true_values: $simd, false_values: $simd) -> $simd {
+                    wide::Select::select(mask, true_values, false_values)
                 }
             }
         )*
