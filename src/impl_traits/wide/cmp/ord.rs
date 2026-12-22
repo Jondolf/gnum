@@ -9,22 +9,22 @@ use core::arch::x86_64::*;
 macro_rules! impl_comparisons {
     ($simd:ident) => {
         #[inline]
-        fn num_lt(self, other: Self) -> Self::Bool {
+        fn num_lt(self, other: Self) -> Self::Mask {
             self.simd_lt(other)
         }
 
         #[inline]
-        fn num_le(self, other: Self) -> Self::Bool {
+        fn num_le(self, other: Self) -> Self::Mask {
             self.simd_le(other)
         }
 
         #[inline]
-        fn num_gt(self, other: Self) -> Self::Bool {
+        fn num_gt(self, other: Self) -> Self::Mask {
             self.simd_gt(other)
         }
 
         #[inline]
-        fn num_ge(self, other: Self) -> Self::Bool {
+        fn num_ge(self, other: Self) -> Self::Mask {
             self.simd_ge(other)
         }
     };

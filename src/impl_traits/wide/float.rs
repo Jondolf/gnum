@@ -445,19 +445,19 @@ macro_rules! impl_float {
                     crate::num::stable::powf(self, n)
                 }
                 #[inline]
-                fn is_nan(self) -> Self::Bool {
+                fn is_nan(self) -> Self::Mask {
                     self.is_nan()
                 }
                 #[inline]
-                fn is_infinite(self) -> Self::Bool {
+                fn is_infinite(self) -> Self::Mask {
                     self.is_inf()
                 }
                 #[inline(always)]
-                fn is_finite(self) -> Self::Bool {
+                fn is_finite(self) -> Self::Mask {
                     self.abs().simd_lt(Self::INFINITY)
                 }
                 #[inline]
-                fn is_subnormal(self) -> Self::Bool {
+                fn is_subnormal(self) -> Self::Mask {
                     const EXPONENT: $sielem = <$elem>::INFINITY.to_bits() as $sielem;
                     const SIGN: $sielem = (-0.0 as $elem).to_bits() as $sielem;
                     const MANTISSA: $sielem = !(EXPONENT | SIGN);
@@ -470,7 +470,7 @@ macro_rules! impl_float {
                     )
                 }
                 #[inline]
-                fn is_normal(self) -> Self::Bool {
+                fn is_normal(self) -> Self::Mask {
                     const EXPONENT: $sielem = <$elem>::INFINITY.to_bits() as $sielem;
 
                     let bits: $int = bytemuck::cast(self);
@@ -481,11 +481,11 @@ macro_rules! impl_float {
                     )
                 }
                 #[inline]
-                fn is_sign_positive(self) -> Self::Bool {
+                fn is_sign_positive(self) -> Self::Mask {
                     self.is_sign_positive()
                 }
                 #[inline]
-                fn is_sign_negative(self) -> Self::Bool {
+                fn is_sign_negative(self) -> Self::Mask {
                     self.is_sign_negative()
                 }
                 #[inline]

@@ -11,7 +11,7 @@ impl<T, const N: usize> Signed for Simd<T, N>
 where
     T: SimdElement<N> + Signed,
     Unsigned<T>: SimdElement<N>,
-    Self: SimdLike<Bool = Mask<T, N>>,
+    Self: SimdLike<Mask = Mask<T, N>>,
     Simd<Unsigned<T>, N>: Num,
     BackendVector<T, N>: Signed<Unsigned = BackendVector<Unsigned<T>, N>>,
 {
@@ -33,12 +33,12 @@ where
     }
 
     #[inline]
-    fn is_positive(self) -> Self::Bool {
+    fn is_positive(self) -> Self::Mask {
         Mask::from_inner(self.0.is_positive())
     }
 
     #[inline]
-    fn is_negative(self) -> Self::Bool {
+    fn is_negative(self) -> Self::Mask {
         Mask::from_inner(self.0.is_negative())
     }
 }

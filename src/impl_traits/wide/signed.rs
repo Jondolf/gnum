@@ -25,12 +25,12 @@ macro_rules! impl_signed_int {
                 }
 
                 #[inline]
-                fn is_positive(self) -> Self::Bool {
+                fn is_positive(self) -> Self::Mask {
                     self.simd_gt(<$simd>::splat(0))
                 }
 
                 #[inline]
-                fn is_negative(self) -> Self::Bool {
+                fn is_negative(self) -> Self::Mask {
                     self.simd_lt(<$simd>::splat(0))
                 }
             }
@@ -70,12 +70,12 @@ macro_rules! impl_signed_float {
                 }
 
                 #[inline]
-                fn is_positive(self) -> Self::Bool {
+                fn is_positive(self) -> Self::Mask {
                     self.simd_gt(Self::ZERO)
                 }
 
                 #[inline]
-                fn is_negative(self) -> Self::Bool {
+                fn is_negative(self) -> Self::Mask {
                     self.simd_lt(Self::ZERO)
                 }
             }

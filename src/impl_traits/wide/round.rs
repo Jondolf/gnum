@@ -17,7 +17,7 @@ use crate::simd::MaskCast;
 fn quiet_nan<T>(original: T, rounded: T) -> T
 where
     T: Num + NumEq,
-    T::Bool: Select<T>,
+    T::Mask: Select<T>,
 {
     original
         .num_ne(original)

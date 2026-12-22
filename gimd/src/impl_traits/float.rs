@@ -62,7 +62,7 @@ type RealI32<T, const N: usize> = <T as RealElement<N>>::I32Element;
 impl<T, const N: usize> Real for Simd<T, N>
 where
     T: RealElement<N>,
-    Self: Signed + NumOrd<Bool = Mask<T, N>, Index = Simd<T::IndexElement, N>>,
+    Self: Signed + NumOrd<Mask = Mask<T, N>, Index = Simd<T::IndexElement, N>>,
     Simd<RealI32<T, N>, N>: Int,
     BackendVector<T, N>: Real<I32 = BackendVector<RealI32<T, N>, N>>,
     BackendVector<RealI32<T, N>, N>: NumCast<BackendVector<T, N>>,
@@ -118,7 +118,7 @@ macro_rules! float_mask_methods {
     ($($method:ident),* $(,)?) => {
         $(
             #[inline]
-            fn $method(self) -> Self::Bool {
+            fn $method(self) -> Self::Mask {
                 Mask::from_inner(self.0.$method())
             }
         )*
@@ -133,7 +133,7 @@ where
     T: SimdElement<N> + Float,
     Bits<T>: SimdElement<N>,
     SignedBits<T>: SimdElement<N>,
-    Self: Real<Bool = Mask<T, N>>,
+    Self: Real<Mask = Mask<T, N>>,
     Simd<Bits<T>, N>: Int<Unsigned = Simd<Bits<T>, N>, Signed = Simd<SignedBits<T>, N>>,
     BackendVector<Bits<T>, N>:
         Int<Unsigned = BackendVector<Bits<T>, N>, Signed = BackendVector<SignedBits<T>, N>>,

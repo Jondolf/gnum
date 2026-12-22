@@ -7,12 +7,12 @@ where
     BackendVector<T, N>: NumEq,
 {
     #[inline]
-    fn num_eq(self, other: Self) -> Self::Bool {
+    fn num_eq(self, other: Self) -> Self::Mask {
         Mask::from_inner(self.0.num_eq(other.0))
     }
 
     #[inline]
-    fn num_ne(self, other: Self) -> Self::Bool {
+    fn num_ne(self, other: Self) -> Self::Mask {
         Mask::from_inner(self.0.num_ne(other.0))
     }
 }
@@ -22,22 +22,22 @@ where
     BackendVector<T, N>: NumOrd,
 {
     #[inline]
-    fn num_lt(self, other: Self) -> Self::Bool {
+    fn num_lt(self, other: Self) -> Self::Mask {
         Mask::from_inner(self.0.num_lt(other.0))
     }
 
     #[inline]
-    fn num_le(self, other: Self) -> Self::Bool {
+    fn num_le(self, other: Self) -> Self::Mask {
         Mask::from_inner(self.0.num_le(other.0))
     }
 
     #[inline]
-    fn num_gt(self, other: Self) -> Self::Bool {
+    fn num_gt(self, other: Self) -> Self::Mask {
         Mask::from_inner(self.0.num_gt(other.0))
     }
 
     #[inline]
-    fn num_ge(self, other: Self) -> Self::Bool {
+    fn num_ge(self, other: Self) -> Self::Mask {
         Mask::from_inner(self.0.num_ge(other.0))
     }
 
@@ -74,7 +74,7 @@ where
 
 impl<T: SimdElement<N>, const N: usize> NumEq for Mask<T, N>
 where
-    BackendMask<T, N>: NumEq<Bool = BackendMask<T, N>>,
+    BackendMask<T, N>: NumEq<Mask = BackendMask<T, N>>,
 {
     #[inline]
     fn num_eq(self, other: Self) -> Self {
@@ -89,7 +89,7 @@ where
 
 impl<T: SimdElement<N>, const N: usize> NumOrd for Mask<T, N>
 where
-    BackendMask<T, N>: NumOrd<Bool = BackendMask<T, N>>,
+    BackendMask<T, N>: NumOrd<Mask = BackendMask<T, N>>,
 {
     #[inline]
     fn num_lt(self, other: Self) -> Self {

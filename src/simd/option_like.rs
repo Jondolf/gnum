@@ -22,7 +22,7 @@ use super::{MaskLike, Select};
 /// use gnum::num::Real;
 /// use gnum::simd::{MaskLike, OptionLike, SimdLike};
 ///
-/// fn try_recip<T: Real>(x: T) -> <T::Bool as MaskLike>::Option<T> {
+/// fn try_recip<T: Real>(x: T) -> <T::Mask as MaskLike>::Option<T> {
 ///     OptionLike::new(x.recip(), x.num_ne(T::ZERO))
 /// }
 ///
@@ -31,18 +31,18 @@ use super::{MaskLike, Select};
 /// ```
 ///
 /// [`SimdOption`]: crate::simd::SimdOption
-/// [`SimdOption<T, T::Bool>`]: crate::simd::SimdOption
+/// [`SimdOption<T, T::Mask>`]: crate::simd::SimdOption
 /// [SimdLike]: crate::simd::SimdLike
 /// [AoSoA]: https://en.wikipedia.org/wiki/AoS_and_SoA
 pub trait OptionLike<T>: Sized {
     /// The mask type indicating which lanes of this option are `Some`.
-    type Bool: MaskLike<Option<T> = Self>;
+    type Mask: MaskLike<Option<T> = Self>;
 
     /// Creates a new option from a value and a mask.
     ///
     /// Each lane is `Some` if the corresponding lane of `mask` is `true`, and `None` otherwise.
     #[must_use = "method returns a new option and does not mutate the original value"]
-    fn new(value: T, mask: Self::Bool) -> Self;
+    fn new(value: T, mask: Self::Mask) -> Self;
 
     /// Creates a new option where every lane is `Some`.
     #[must_use = "method returns a new option and does not mutate the original value"]
@@ -62,21 +62,21 @@ pub trait OptionLike<T>: Sized {
 
     /// Returns a mask that is `true` for each lane that is `Some`.
     #[must_use = "if you intended to assert that this has a value, consider `.unwrap()` instead"]
-    fn is_some(&self) -> Self::Bool;
+    fn is_some(&self) -> Self::Mask;
 
     /// Returns a mask that is `true` for each lane that is `Some`
     /// and whose value matches a predicate.
     #[must_use = "method returns a new mask and does not mutate the original value"]
-    fn is_some_and(self, f: impl FnOnce(T) -> Self::Bool) -> Self::Bool;
+    fn is_some_and(self, f: impl FnOnce(T) -> Self::Mask) -> Self::Mask;
 
     /// Returns a mask that is `true` for each lane that is `None`.
     #[must_use = "if you intended to assert that this doesn't have a value, consider wrapping this in an `assert!()` instead"]
-    fn is_none(&self) -> Self::Bool;
+    fn is_none(&self) -> Self::Mask;
 
     /// Returns a mask that is `true` for each lane that is `None`
     /// or whose value matches a predicate.
     #[must_use = "method returns a new mask and does not mutate the original value"]
-    fn is_none_or(self, f: impl FnOnce(T) -> Self::Bool) -> Self::Bool;
+    fn is_none_or(self, f: impl FnOnce(T) -> Self::Mask) -> Self::Mask;
 
     /// Returns the contained `Some` value, consuming the `self` value.
     ///
@@ -100,14 +100,14 @@ pub trait OptionLike<T>: Sized {
     /// and the corresponding lane of `default` if the lane is `None`.
     fn unwrap_or(self, default: T) -> T
     where
-        Self::Bool: Select<T>;
+        Self::Mask: Select<T>;
 
     /// Returns the contained `Some` value or computes it from a closure.
     ///
     /// Note that `f` may be called even if every lane is `Some`.
     fn unwrap_or_else(self, f: impl FnOnce() -> T) -> T
     where
-        Self::Bool: Select<T>;
+        Self::Mask: Select<T>;
 
     /// Returns the contained `Some` value or a default.
     ///
@@ -116,13 +116,13 @@ pub trait OptionLike<T>: Sized {
     fn unwrap_or_default(self) -> T
     where
         T: Default,
-        Self::Bool: Select<T>;
+        Self::Mask: Select<T>;
 
     /// Maps an option of `T` to an option of `U` by applying a function to a contained value,
     /// preserving the `None` lanes.
     ///
     /// Note that `f` may be called even if every lane is `None`.
-    fn map<U>(self, f: impl FnOnce(T) -> U) -> <Self::Bool as MaskLike>::Option<U>;
+    fn map<U>(self, f: impl FnOnce(T) -> U) -> <Self::Mask as MaskLike>::Option<U>;
 
     /// Returns the provided default result for `None` lanes,
     /// or applies a function to the contained value for `Some` lanes.
@@ -130,7 +130,7 @@ pub trait OptionLike<T>: Sized {
     /// Note that `f` may be called even if every lane is `None`.
     fn map_or<U>(self, default: U, f: impl FnOnce(T) -> U) -> U
     where
-        Self::Bool: Select<U>;
+        Self::Mask: Select<U>;
 
     /// Computes a default function result for `None` lanes,
     /// or applies a different function to the contained value for `Some` lanes.
@@ -138,13 +138,13 @@ pub trait OptionLike<T>: Sized {
     /// Note that both `default` and `f` may be called regardless of which lanes are `Some`.
     fn map_or_else<U>(self, default: impl FnOnce() -> U, f: impl FnOnce(T) -> U) -> U
     where
-        Self::Bool: Select<U>;
+        Self::Mask: Select<U>;
 
     /// Returns `None` for lanes where `self` is `None`, and `optb` otherwise.
     fn and<U>(
         self,
-        optb: <Self::Bool as MaskLike>::Option<U>,
-    ) -> <Self::Bool as MaskLike>::Option<U>;
+        optb: <Self::Mask as MaskLike>::Option<U>,
+    ) -> <Self::Mask as MaskLike>::Option<U>;
 
     /// Returns `None` for lanes where `self` is `None`, and otherwise calls `f`
     /// with the wrapped value and returns the result.
@@ -154,20 +154,20 @@ pub trait OptionLike<T>: Sized {
     /// Note that `f` may be called even if every lane is `None`.
     fn and_then<U>(
         self,
-        f: impl FnOnce(T) -> <Self::Bool as MaskLike>::Option<U>,
-    ) -> <Self::Bool as MaskLike>::Option<U>;
+        f: impl FnOnce(T) -> <Self::Mask as MaskLike>::Option<U>,
+    ) -> <Self::Mask as MaskLike>::Option<U>;
 
     /// Returns `None` for lanes where `self` is `None`, and otherwise calls `predicate`
     /// with the wrapped value. Each lane is `Some` if `predicate` returns `true` for that lane,
     /// and `None` otherwise.
     ///
     /// Note that `predicate` may be called even if every lane is `None`.
-    fn filter(self, predicate: impl FnOnce(&T) -> Self::Bool) -> Self;
+    fn filter(self, predicate: impl FnOnce(&T) -> Self::Mask) -> Self;
 
     /// Returns `self` for lanes where it contains a value, and `optb` otherwise.
     fn or(self, optb: Self) -> Self
     where
-        Self::Bool: Select<T>;
+        Self::Mask: Select<T>;
 
     /// Returns `self` for lanes where it contains a value, and otherwise calls `f`
     /// and returns the result.
@@ -175,25 +175,25 @@ pub trait OptionLike<T>: Sized {
     /// Note that `f` may be called even if every lane is `Some`.
     fn or_else(self, f: impl FnOnce() -> Self) -> Self
     where
-        Self::Bool: Select<T>;
+        Self::Mask: Select<T>;
 
     /// Returns `Some` for lanes where exactly one of `self` and `optb` is `Some`,
     /// and `None` otherwise.
     fn xor(self, optb: Self) -> Self
     where
-        Self::Bool: Select<T>;
+        Self::Mask: Select<T>;
 
     /// Zips `self` with another option.
     ///
     /// Each lane is `Some` if that lane is `Some` in both `self` and `other`, and `None` otherwise.
     fn zip<U>(
         self,
-        other: <Self::Bool as MaskLike>::Option<U>,
-    ) -> <Self::Bool as MaskLike>::Option<(T, U)>;
+        other: <Self::Mask as MaskLike>::Option<U>,
+    ) -> <Self::Mask as MaskLike>::Option<(T, U)>;
 }
 
 impl<T> OptionLike<T> for Option<T> {
-    type Bool = bool;
+    type Mask = bool;
 
     #[inline(always)]
     fn new(value: T, mask: bool) -> Self {

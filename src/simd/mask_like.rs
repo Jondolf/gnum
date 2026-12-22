@@ -26,7 +26,7 @@ pub trait MaskLike:
     /// This is [`Option<T>`] for `bool` and [`SimdOption<T, Self>`] for SIMD mask types.
     ///
     /// [`SimdOption<T, Self>`]: crate::simd::SimdOption
-    type Option<T>: OptionLike<T, Bool = Self>;
+    type Option<T>: OptionLike<T, Mask = Self>;
 
     /// Tests the value of the specified element.
     ///

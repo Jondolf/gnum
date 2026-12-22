@@ -6,12 +6,12 @@ macro_rules! impl_num_eq {
         $(
             impl NumEq for $simd {
                 #[inline]
-                fn num_eq(self, other: Self) -> Self::Bool {
+                fn num_eq(self, other: Self) -> Self::Mask {
                     self.simd_eq(other)
                 }
 
                 #[inline]
-                fn num_ne(self, other: Self) -> Self::Bool {
+                fn num_ne(self, other: Self) -> Self::Mask {
                     self.simd_ne(other)
                 }
             }

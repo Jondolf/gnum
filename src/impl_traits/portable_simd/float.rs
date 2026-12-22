@@ -578,31 +578,31 @@ macro_rules! impl_float_simd {
                 crate::num::stable::powf(self, n)
             }
             #[inline]
-            fn is_nan(self) -> Self::Bool {
+            fn is_nan(self) -> Self::Mask {
                 SimdFloat::is_nan(self)
             }
             #[inline]
-            fn is_infinite(self) -> Self::Bool {
+            fn is_infinite(self) -> Self::Mask {
                 SimdFloat::is_infinite(self)
             }
             #[inline]
-            fn is_finite(self) -> Self::Bool {
+            fn is_finite(self) -> Self::Mask {
                 SimdFloat::is_finite(self)
             }
             #[inline]
-            fn is_subnormal(self) -> Self::Bool {
+            fn is_subnormal(self) -> Self::Mask {
                 SimdFloat::is_subnormal(self)
             }
             #[inline]
-            fn is_normal(self) -> Self::Bool {
+            fn is_normal(self) -> Self::Mask {
                 SimdFloat::is_normal(self)
             }
             #[inline]
-            fn is_sign_positive(self) -> Self::Bool {
+            fn is_sign_positive(self) -> Self::Mask {
                 SimdFloat::is_sign_positive(self)
             }
             #[inline]
-            fn is_sign_negative(self) -> Self::Bool {
+            fn is_sign_negative(self) -> Self::Mask {
                 SimdFloat::is_sign_negative(self)
             }
             #[inline]

@@ -14,25 +14,30 @@ mod sealed {
 /// Backend mapping for a SIMD element type and lane count.
 #[doc(hidden)]
 pub trait SimdElement<const N: usize>:
-    sealed::Sealed<N> + Copy + fmt::Debug + 'static + SimdLike<Element = Self, Bool = bool>
+    sealed::Sealed<N> + Copy + fmt::Debug + 'static + SimdLike<Element = Self, Mask = bool>
 {
     /// The backend vector type.
     ///
     /// The initialized representation must be bitwise compatible with `[Self; N]`.
-    type Vector: Copy + fmt::Debug + SimdLike<Element = Self, Bool = Self::Mask, Array = [Self; N]>;
-
-    /// The type of the integer representation of the mask type.
-    type MaskInt: gnum::num::Int + gnum::num::Signed;
-
-    /// The unsigned integer element type used for indices.
-    type IndexElement: SimdElement<N, MaskInt = Self::MaskInt, Vector: gnum::num::Num + gnum::cmp::NumEq>
-        + gnum::num::NumCast<usize>;
+    type Vector: Copy
+        + fmt::Debug
+        + SimdLike<Element = Self, Mask = Self::VectorMask, Array = [Self; N]>;
 
     /// The backend mask type.
-    type Mask: fmt::Debug
-        + MaskCast<Int = Self::MaskInt>
+    type VectorMask: fmt::Debug
+        + MaskCast<Int = Self::VectorMaskInt>
         + Select<Self::Vector>
-        + Select<Self::Mask>;
+        + Select<Self::VectorMask>;
+
+    /// The type of the integer representation of the mask type.
+    type VectorMaskInt: gnum::num::Int + gnum::num::Signed;
+
+    /// The unsigned integer element type used for indices.
+    type IndexElement: SimdElement<
+            N,
+            VectorMaskInt = Self::VectorMaskInt,
+            Vector: gnum::num::Num + gnum::cmp::NumEq,
+        > + gnum::num::NumCast<usize>;
 
     /// Returns a reference to the SIMD vector as an array.
     fn vector_as_array(vector: &Self::Vector) -> &[Self; N];
@@ -41,8 +46,8 @@ pub trait SimdElement<const N: usize>:
     fn vector_as_mut_array(vector: &mut Self::Vector) -> &mut [Self; N];
 
     /// Creates a SIMD vector mask from an array.
-    fn mask_from_array(array: [bool; N]) -> Self::Mask {
-        let mut mask = <Self::Mask as MaskLike>::FALSE;
+    fn mask_from_array(array: [bool; N]) -> Self::VectorMask {
+        let mut mask = <Self::VectorMask as MaskLike>::FALSE;
         for (index, value) in array.into_iter().enumerate() {
             mask.set(index, value);
         }
@@ -50,7 +55,7 @@ pub trait SimdElement<const N: usize>:
     }
 
     /// Converts a SIMD vector mask to an array.
-    fn mask_to_array(mask: Self::Mask) -> [bool; N] {
+    fn mask_to_array(mask: Self::VectorMask) -> [bool; N] {
         let bits = MaskLike::to_bitmask(mask);
         core::array::from_fn(|index| (bits & (1 << index)) != 0)
     }

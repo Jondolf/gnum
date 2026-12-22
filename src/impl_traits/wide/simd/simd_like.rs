@@ -10,7 +10,7 @@ macro_rules! impl_simd_like {
             impl SimdLike for $simd {
                 const LANES: usize = $lanes;
                 type Element = $elem;
-                type Bool = Self;
+                type Mask = Self;
                 type Index = <<Self as MaskCast>::Int as Int>::Unsigned;
                 type Array = [$elem; $lanes];
 

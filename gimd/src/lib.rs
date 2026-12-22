@@ -96,7 +96,7 @@ pub struct Simd<T: SimdElement<N>, const N: usize>(<T as SimdElement<N>>::Vector
 /// Most boolean operations and lane manipulation methods are implemented
 /// via traits from the [`gnum`] crate.
 #[repr(transparent)]
-pub struct Mask<T: SimdElement<N>, const N: usize>(<T as SimdElement<N>>::Mask);
+pub struct Mask<T: SimdElement<N>, const N: usize>(<T as SimdElement<N>>::VectorMask);
 
 impl<T: SimdElement<N>, const N: usize> Simd<T, N> {
     /// Creates a new SIMD vector with all elements set to the given value.
@@ -218,10 +218,10 @@ impl<T: SimdElement<N>, const N: usize> Simd<T, N> {
 
 impl<T: SimdElement<N>, const N: usize> Mask<T, N> {
     /// A mask with every lane set to `true`.
-    pub const TRUE: Self = Self(<T::Mask as gnum::simd::MaskLike>::TRUE);
+    pub const TRUE: Self = Self(<T::VectorMask as gnum::simd::MaskLike>::TRUE);
 
     /// A mask with every lane set to `false`.
-    pub const FALSE: Self = Self(<T::Mask as gnum::simd::MaskLike>::FALSE);
+    pub const FALSE: Self = Self(<T::VectorMask as gnum::simd::MaskLike>::FALSE);
 
     /// Creates a new mask with all elements set to the given boolean value.
     ///
@@ -273,14 +273,14 @@ impl<T: SimdElement<N>, const N: usize> Mask<T, N> {
     /// Creates a new [`Mask<T, N>`] from the underlying mask type.
     #[inline]
     #[must_use]
-    pub const fn from_inner(inner: <T as SimdElement<N>>::Mask) -> Self {
+    pub const fn from_inner(inner: <T as SimdElement<N>>::VectorMask) -> Self {
         Self(inner)
     }
 
     /// Returns the underlying mask type.
     #[inline]
     #[must_use]
-    pub const fn into_inner(self) -> <T as SimdElement<N>>::Mask {
+    pub const fn into_inner(self) -> <T as SimdElement<N>>::VectorMask {
         self.0
     }
 

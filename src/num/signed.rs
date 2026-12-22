@@ -23,11 +23,11 @@ pub trait Signed: Num + NegOne + SimdLike + Neg<Output = Self> {
 
     /// Returns `true` if `self` is positive, and `false` if the integer is zero or negative.
     #[must_use = "this returns the result of the operation, without modifying the original"]
-    fn is_positive(self) -> Self::Bool;
+    fn is_positive(self) -> Self::Mask;
 
     /// Returns `true` if `self` is negative, and `false` if the integer is zero or positive.
     #[must_use = "this returns the result of the operation, without modifying the original"]
-    fn is_negative(self) -> Self::Bool;
+    fn is_negative(self) -> Self::Mask;
 }
 
 macro_rules! impl_signed_int {
@@ -49,11 +49,11 @@ macro_rules! impl_signed_int {
                     self.signum()
                 }
                 #[inline]
-                fn is_positive(self) -> Self::Bool {
+                fn is_positive(self) -> Self::Mask {
                     self.is_positive()
                 }
                 #[inline]
-                fn is_negative(self) -> Self::Bool {
+                fn is_negative(self) -> Self::Mask {
                     self.is_negative()
                 }
             }
@@ -82,11 +82,11 @@ macro_rules! impl_signed_float {
                     self.signum()
                 }
                 #[inline]
-                fn is_positive(self) -> Self::Bool {
+                fn is_positive(self) -> Self::Mask {
                     self > 0.0
                 }
                 #[inline]
-                fn is_negative(self) -> Self::Bool {
+                fn is_negative(self) -> Self::Mask {
                     self < 0.0
                 }
             }

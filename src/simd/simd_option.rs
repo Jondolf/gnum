@@ -1263,7 +1263,7 @@ impl<T> From<SimdOption<T, bool>> for Option<T> {
 }
 
 impl<T, M: MaskLike<Option<T> = Self>> OptionLike<T> for SimdOption<T, M> {
-    type Bool = M;
+    type Mask = M;
 
     #[inline(always)]
     fn new(value: T, mask: M) -> Self {

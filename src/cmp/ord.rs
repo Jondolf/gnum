@@ -32,19 +32,19 @@ use crate::simd::Select;
 pub trait NumOrd: NumEq {
     /// Test if each element is less than the corresponding element in `other`.
     #[must_use = "method returns a new mask and does not mutate the original value"]
-    fn num_lt(self, other: Self) -> Self::Bool;
+    fn num_lt(self, other: Self) -> Self::Mask;
 
     /// Test if each element is less than or equal to the corresponding element in `other`.
     #[must_use = "method returns a new mask and does not mutate the original value"]
-    fn num_le(self, other: Self) -> Self::Bool;
+    fn num_le(self, other: Self) -> Self::Mask;
 
     /// Test if each element is greater than the corresponding element in `other`.
     #[must_use = "method returns a new mask and does not mutate the original value"]
-    fn num_gt(self, other: Self) -> Self::Bool;
+    fn num_gt(self, other: Self) -> Self::Mask;
 
     /// Test if each element is greater than or equal to the corresponding element in `other`.
     #[must_use = "method returns a new mask and does not mutate the original value"]
-    fn num_ge(self, other: Self) -> Self::Bool;
+    fn num_ge(self, other: Self) -> Self::Mask;
 
     /// Returns the element-wise minimum with `other`.
     ///
@@ -192,22 +192,22 @@ macro_rules! impl_num_ord_scalar_int {
         $(
             impl NumOrd for $int {
                 #[inline]
-                fn num_lt(self, other: Self) -> Self::Bool {
+                fn num_lt(self, other: Self) -> Self::Mask {
                     self < other
                 }
 
                 #[inline]
-                fn num_le(self, other: Self) -> Self::Bool {
+                fn num_le(self, other: Self) -> Self::Mask {
                     self <= other
                 }
 
                 #[inline]
-                fn num_gt(self, other: Self) -> Self::Bool {
+                fn num_gt(self, other: Self) -> Self::Mask {
                     self > other
                 }
 
                 #[inline]
-                fn num_ge(self, other: Self) -> Self::Bool {
+                fn num_ge(self, other: Self) -> Self::Mask {
                     self >= other
                 }
 
@@ -238,22 +238,22 @@ macro_rules! impl_num_ord_scalar_float {
         $(
             impl NumOrd for $float {
                 #[inline]
-                fn num_lt(self, other: Self) -> Self::Bool {
+                fn num_lt(self, other: Self) -> Self::Mask {
                     self < other
                 }
 
                 #[inline]
-                fn num_le(self, other: Self) -> Self::Bool {
+                fn num_le(self, other: Self) -> Self::Mask {
                     self <= other
                 }
 
                 #[inline]
-                fn num_gt(self, other: Self) -> Self::Bool {
+                fn num_gt(self, other: Self) -> Self::Mask {
                     self > other
                 }
 
                 #[inline]
-                fn num_ge(self, other: Self) -> Self::Bool {
+                fn num_ge(self, other: Self) -> Self::Mask {
                     self >= other
                 }
 

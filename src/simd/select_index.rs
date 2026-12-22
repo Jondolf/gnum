@@ -44,7 +44,7 @@ pub trait SelectIndex: SimdLike {
 
 impl<T: SimdLike> SelectIndex for T
 where
-    <T::Index as SimdLike>::Bool: MaskCast<Int = <T::Bool as MaskCast>::Int>,
+    <T::Index as SimdLike>::Mask: MaskCast<Int = <T::Mask as MaskCast>::Int>,
     <T::Index as SimdLike>::Element: NumCast<usize>,
 {
     #[inline]
@@ -71,14 +71,14 @@ where
         for &value in elements {
             result = index
                 .num_eq(value_index)
-                .cast::<Self::Bool>()
+                .cast::<Self::Mask>()
                 .select(value, result);
             value_index += Self::Index::ONE;
         }
 
         index
             .num_eq(value_index)
-            .cast::<Self::Bool>()
+            .cast::<Self::Mask>()
             .select(last, result)
     }
 }

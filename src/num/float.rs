@@ -208,7 +208,7 @@ pub trait Float: Real {
     /// assert!(!Float::is_nan(x));
     /// ```
     #[must_use = "this returns the result of the operation, without modifying the original"]
-    fn is_nan(self) -> Self::Bool;
+    fn is_nan(self) -> Self::Mask;
 
     /// Returns `true` if `self` is positive or negative infinity, and `false` otherwise.
     ///
@@ -225,7 +225,7 @@ pub trait Float: Real {
     /// assert!(!Float::is_infinite(x));
     /// ```
     #[must_use = "this returns the result of the operation, without modifying the original"]
-    fn is_infinite(self) -> Self::Bool;
+    fn is_infinite(self) -> Self::Mask;
 
     /// Returns `true` if `self` is neither infinite nor NaN, and `false` otherwise.
     ///
@@ -244,7 +244,7 @@ pub trait Float: Real {
     /// assert!(!Float::is_finite(nan));
     /// ```
     #[must_use = "this returns the result of the operation, without modifying the original"]
-    fn is_finite(self) -> Self::Bool;
+    fn is_finite(self) -> Self::Mask;
 
     /// Returns `true` if `self` is a [subnormal] number, and `false` otherwise.
     ///
@@ -268,7 +268,7 @@ pub trait Float: Real {
     /// assert!(Float::is_subnormal(lower_than_min));
     /// ```
     #[must_use = "this returns the result of the operation, without modifying the original"]
-    fn is_subnormal(self) -> Self::Bool;
+    fn is_subnormal(self) -> Self::Mask;
 
     /// Returns `true` if `self` is neither zero, infinite, [subnormal], nor NaN, and `false` otherwise.
     ///
@@ -292,7 +292,7 @@ pub trait Float: Real {
     /// assert!(!Float::is_normal(lower_than_min));
     /// ```
     #[must_use = "this returns the result of the operation, without modifying the original"]
-    fn is_normal(self) -> Self::Bool;
+    fn is_normal(self) -> Self::Mask;
 
     /// Returns `true` if `self` has a positive sign, including `+0.0`, NaNs with
     /// a positive sign bit, and positive infinity.
@@ -308,7 +308,7 @@ pub trait Float: Real {
     /// assert!(!Float::is_sign_positive(y));
     /// ```
     #[must_use = "this returns the result of the operation, without modifying the original"]
-    fn is_sign_positive(self) -> Self::Bool;
+    fn is_sign_positive(self) -> Self::Mask;
 
     /// Returns `true` if `self` has a negative sign, including `-0.0`, NaNs with
     /// a negative sign bit, and negative infinity.
@@ -324,7 +324,7 @@ pub trait Float: Real {
     /// assert!(Float::is_sign_negative(y));
     /// ```
     #[must_use = "this returns the result of the operation, without modifying the original"]
-    fn is_sign_negative(self) -> Self::Bool;
+    fn is_sign_negative(self) -> Self::Mask;
 
     /// Returns the least number greater than `self`.
     ///

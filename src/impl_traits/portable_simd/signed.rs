@@ -26,11 +26,11 @@ macro_rules! impl_signed_simd {
                     SimdInt::signum(self)
                 }
                 #[inline]
-                fn is_positive(self) -> Self::Bool {
+                fn is_positive(self) -> Self::Mask {
                     SimdInt::is_positive(self)
                 }
                 #[inline]
-                fn is_negative(self) -> Self::Bool {
+                fn is_negative(self) -> Self::Mask {
                     SimdInt::is_negative(self)
                 }
             }
@@ -59,11 +59,11 @@ macro_rules! impl_signed_float_simd {
                     SimdFloat::signum(self)
                 }
                 #[inline]
-                fn is_positive(self) -> Self::Bool {
+                fn is_positive(self) -> Self::Mask {
                     self.num_gt(Self::ZERO)
                 }
                 #[inline]
-                fn is_negative(self) -> Self::Bool {
+                fn is_negative(self) -> Self::Mask {
                     self.num_lt(Self::ZERO)
                 }
             }

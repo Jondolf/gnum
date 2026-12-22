@@ -2,16 +2,16 @@ use crate::{
     num::{Int, Signed},
     simd::SimdLike,
 };
-use core::simd::{MaskElement, Simd, SimdElement};
+use core::simd::{Mask, MaskElement, Simd, SimdElement};
 
-impl<T: SimdElement + SimdLike<Element = T, Bool = bool>, const N: usize> SimdLike for Simd<T, N>
+impl<T: SimdElement + SimdLike<Element = T, Mask = bool>, const N: usize> SimdLike for Simd<T, N>
 where
-    Simd<T::Mask, N>: Int + Signed,
+    Simd<<T as SimdElement>::Mask, N>: Int + Signed,
 {
     const LANES: usize = N;
     type Element = T;
-    type Bool = core::simd::Mask<T::Mask, N>;
-    type Index = <Simd<T::Mask, N> as Int>::Unsigned;
+    type Mask = Mask<<T as SimdElement>::Mask, N>;
+    type Index = <Simd<<T as SimdElement>::Mask, N> as Int>::Unsigned;
     type Array = [T; N];
 
     #[inline]
@@ -45,14 +45,13 @@ where
     }
 }
 
-impl<T: MaskElement + SimdLike<Element = T, Bool = bool>, const N: usize> SimdLike
-    for core::simd::Mask<T, N>
+impl<T: MaskElement + SimdLike<Element = T, Mask = bool>, const N: usize> SimdLike for Mask<T, N>
 where
     Simd<T, N>: Int + Signed,
 {
     const LANES: usize = N;
     type Element = bool;
-    type Bool = Self;
+    type Mask = Self;
     type Index = <Simd<T, N> as Int>::Unsigned;
     type Array = [bool; N];
 

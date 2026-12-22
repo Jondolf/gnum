@@ -13,10 +13,10 @@ pub trait SimdLike: Sized {
     const LANES: usize;
 
     /// The type of the elements of each lane of this SIMD value.
-    type Element: SimdLike<Element = Self::Element, Bool = bool>;
+    type Element: SimdLike<Element = Self::Element, Mask = bool>;
 
     /// Type of the result of comparing two SIMD values like `self`.
-    type Bool: MaskLike + MaskCast + Select<Self>;
+    type Mask: MaskLike + MaskCast + Select<Self>;
 
     /// Type of the per-lane index for this SIMD value.
     type Index: Num + NumEq;
@@ -118,7 +118,7 @@ macro_rules! impl_simd_value_scalar {
             impl SimdLike for $t {
                 const LANES: usize = 1;
                 type Element = Self;
-                type Bool = bool;
+                type Mask = bool;
                 type Index = usize;
                 type Array = [Self; 1];
 
@@ -167,7 +167,7 @@ impl_simd_value_scalar!(f32, f64);
 impl SimdLike for bool {
     const LANES: usize = 1;
     type Element = Self;
-    type Bool = Self;
+    type Mask = Self;
     type Index = usize;
     type Array = [Self; 1];
 

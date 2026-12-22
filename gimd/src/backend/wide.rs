@@ -7,9 +7,9 @@ macro_rules! simd_element {
 
             impl SimdElement<$lanes> for $element {
                 type Vector = wide::$vector;
-                type MaskInt = <wide::$vector as gnum::simd::MaskCast>::Int;
+                type VectorMask = wide::$vector;
+                type VectorMaskInt = <wide::$vector as gnum::simd::MaskCast>::Int;
                 type IndexElement = $index;
-                type Mask = wide::$vector;
 
                 #[inline]
                 fn vector_as_array(vector: &Self::Vector) -> &[Self; $lanes] {

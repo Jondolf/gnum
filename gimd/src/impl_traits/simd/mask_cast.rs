@@ -3,7 +3,7 @@ use crate::{Mask, SimdElement};
 use gnum::simd::MaskCast;
 
 impl<T: SimdElement<N>, const N: usize> MaskCast for Mask<T, N> {
-    type Int = T::MaskInt;
+    type Int = T::VectorMaskInt;
 
     #[inline]
     fn from_int(value: Self::Int) -> Self {

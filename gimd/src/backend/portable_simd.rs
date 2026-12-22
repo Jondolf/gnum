@@ -13,7 +13,7 @@ macro_rules! simd_element {
         $(
             impl<const N: usize> SimdElement<N> for $element
             where
-                Simd<$element, N>: SimdLike<Element = $element, Bool = Mask<$mask, N>, Array = [$element; N]>,
+                Simd<$element, N>: SimdLike<Element = $element, Mask = Mask<$mask, N>, Array = [$element; N]>,
                 Simd<$mask, N>: Int + Signed,
                 Mask<$mask, N>: core::fmt::Debug
                     + MaskCast<Int = Simd<$mask, N>>
@@ -21,9 +21,9 @@ macro_rules! simd_element {
                     + Select<Mask<$mask, N>>,
             {
                 type Vector = Simd<$element, N>;
-                type MaskInt = Simd<$mask, N>;
+                type VectorMask = Mask<$mask, N>;
+                type VectorMaskInt = Simd<$mask, N>;
                 type IndexElement = $index;
-                type Mask = Mask<$mask, N>;
 
                 #[inline]
                 fn vector_as_array(vector: &Self::Vector) -> &[Self; N] {
@@ -36,12 +36,12 @@ macro_rules! simd_element {
                 }
 
                 #[inline]
-                fn mask_from_array(array: [bool; N]) -> Self::Mask {
+                fn mask_from_array(array: [bool; N]) -> Self::VectorMask {
                     Mask::from_array(array)
                 }
 
                 #[inline]
-                fn mask_to_array(mask: Self::Mask) -> [bool; N] {
+                fn mask_to_array(mask: Self::VectorMask) -> [bool; N] {
                     mask.to_array()
                 }
             }

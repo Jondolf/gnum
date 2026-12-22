@@ -8,11 +8,11 @@ use crate::simd::SimdLike;
 pub trait NumEq: SimdLike {
     /// Test if each element is equal to the corresponding element in `other`.
     #[must_use = "method returns a new mask and does not mutate the original value"]
-    fn num_eq(self, other: Self) -> Self::Bool;
+    fn num_eq(self, other: Self) -> Self::Mask;
 
     /// Test if each element is not equal to the corresponding element in `other`.
     #[must_use = "method returns a new mask and does not mutate the original value"]
-    fn num_ne(self, other: Self) -> Self::Bool;
+    fn num_ne(self, other: Self) -> Self::Mask;
 }
 
 macro_rules! impl_num_eq_scalar {
@@ -20,12 +20,12 @@ macro_rules! impl_num_eq_scalar {
         $(
             impl NumEq for $t {
                 #[inline]
-                fn num_eq(self, other: Self) -> Self::Bool {
+                fn num_eq(self, other: Self) -> Self::Mask {
                     self == other
                 }
 
                 #[inline]
-                fn num_ne(self, other: Self) -> Self::Bool {
+                fn num_ne(self, other: Self) -> Self::Mask {
                     self != other
                 }
             }

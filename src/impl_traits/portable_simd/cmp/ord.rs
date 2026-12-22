@@ -6,22 +6,22 @@ macro_rules! impl_num_ord_simd_int {
         $(
              impl<const N: usize> NumOrd for $simd<$int, N> {
                  #[inline]
-                 fn num_lt(self, other: Self) -> Self::Bool {
+                 fn num_lt(self, other: Self) -> Self::Mask {
                      core::simd::cmp::SimdPartialOrd::simd_lt(self, other)
                  }
 
                  #[inline]
-                 fn num_le(self, other: Self) -> Self::Bool {
+                 fn num_le(self, other: Self) -> Self::Mask {
                      core::simd::cmp::SimdPartialOrd::simd_le(self, other)
                  }
 
                  #[inline]
-                 fn num_gt(self, other: Self) -> Self::Bool {
+                 fn num_gt(self, other: Self) -> Self::Mask {
                      core::simd::cmp::SimdPartialOrd::simd_gt(self, other)
                  }
 
                  #[inline]
-                 fn num_ge(self, other: Self) -> Self::Bool {
+                 fn num_ge(self, other: Self) -> Self::Mask {
                      core::simd::cmp::SimdPartialOrd::simd_ge(self, other)
                  }
 
@@ -53,22 +53,22 @@ macro_rules! impl_num_ord_simd_float {
         $(
              impl<const N: usize> NumOrd for $simd<$float, N> {
                  #[inline]
-                 fn num_lt(self, other: Self) -> Self::Bool {
+                 fn num_lt(self, other: Self) -> Self::Mask {
                      core::simd::cmp::SimdPartialOrd::simd_lt(self, other)
                  }
 
                  #[inline]
-                 fn num_le(self, other: Self) -> Self::Bool {
+                 fn num_le(self, other: Self) -> Self::Mask {
                      core::simd::cmp::SimdPartialOrd::simd_le(self, other)
                  }
 
                  #[inline]
-                 fn num_gt(self, other: Self) -> Self::Bool {
+                 fn num_gt(self, other: Self) -> Self::Mask {
                      core::simd::cmp::SimdPartialOrd::simd_gt(self, other)
                  }
 
                  #[inline]
-                 fn num_ge(self, other: Self) -> Self::Bool {
+                 fn num_ge(self, other: Self) -> Self::Mask {
                      core::simd::cmp::SimdPartialOrd::simd_ge(self, other)
                  }
 

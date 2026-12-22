@@ -29,68 +29,68 @@ pub trait SimdValue {}
 
 /// A marker trait for scalar [`Num`] types.
 ///
-/// This trait is implemented by all scalar types that implement [`Num`] with `Bool = bool`.
+/// This trait is implemented by all scalar types that implement [`Num`] with `Mask = bool`.
 /// It allows easily constraining generic parameters to support only scalar types,
 /// allowing the use of comparison operators and other methods that involve `bool` values,
 /// which may not be supported by SIMD vector types.
-pub trait ScalarNum: Num<Bool = bool> + ScalarValue {}
+pub trait ScalarNum: Num<Mask = bool> + ScalarValue {}
 
 /// A marker trait for scalar [`Real`] types.
 ///
-/// This trait is implemented by all scalar types that implement [`Real`] with `Bool = bool`.
+/// This trait is implemented by all scalar types that implement [`Real`] with `Mask = bool`.
 /// It allows easily constraining generic parameters to support only scalar types,
 /// allowing the use of comparison operators and other methods that involve `bool` values,
 /// which may not be supported by SIMD vector types.
-pub trait ScalarReal: Real<Bool = bool> + ScalarValue {}
+pub trait ScalarReal: Real<Mask = bool> + ScalarValue {}
 
 /// A marker trait for scalar [`Float`] types.
 ///
-/// This trait is implemented by all scalar types that implement [`Float`] with `Bool = bool`.
+/// This trait is implemented by all scalar types that implement [`Float`] with `Mask = bool`.
 /// It allows easily constraining generic parameters to support only scalar types,
 /// allowing the use of comparison operators and other methods that involve `bool` values,
 /// which may not be supported by SIMD vector types.
-pub trait ScalarFloat: Float<Bool = bool> + ScalarValue {}
+pub trait ScalarFloat: Float<Mask = bool> + ScalarValue {}
 
 /// A marker trait for scalar [`Int`] types.
 ///
-/// This trait is implemented by all scalar types that implement [`Int`] with `Bool = bool`.
+/// This trait is implemented by all scalar types that implement [`Int`] with `Mask = bool`.
 /// It allows easily constraining generic parameters to support only scalar types,
 /// allowing the use of comparison operators and other methods that involve `bool` values,
 /// which may not be supported by SIMD vector types.
-pub trait ScalarInt: Int<Bool = bool> + ScalarValue {}
+pub trait ScalarInt: Int<Mask = bool> + ScalarValue {}
 
 /// A marker trait for SIMD [`Num`] types.
 ///
 /// This trait is implemented by all SIMD vector types that implement [`Num`]
-/// with `Bool` being a SIMD mask type. It allows easily constraining generic parameters
+/// with `Mask` being a SIMD mask type. It allows easily constraining generic parameters
 /// to support only SIMD vector types.
 pub trait SimdNum: Num + SimdValue {}
 
 /// A marker trait for SIMD [`Real`] types.
 ///
 /// This trait is implemented by all SIMD vector types that implement [`Real`]
-/// with `Bool` being a SIMD mask type. It allows easily constraining generic parameters
+/// with `Mask` being a SIMD mask type. It allows easily constraining generic parameters
 /// to support only SIMD vector types.
 pub trait SimdReal: Real + SimdValue {}
 
 /// A marker trait for SIMD [`Float`] types.
 ///
 /// This trait is implemented by all SIMD vector types that implement [`Float`]
-/// with `Bool` being a SIMD mask type. It allows easily constraining generic parameters
+/// with `Mask` being a SIMD mask type. It allows easily constraining generic parameters
 /// to support only SIMD vector types.
 pub trait SimdFloat: Float + SimdValue {}
 
 /// A marker trait for SIMD [`Int`] types.
 ///
 /// This trait is implemented by all SIMD vector types that implement [`Int`]
-/// with `Bool` being a SIMD mask type. It allows easily constraining generic parameters
+/// with `Mask` being a SIMD mask type. It allows easily constraining generic parameters
 /// to support only SIMD vector types.
 pub trait SimdInt: Int + SimdValue {}
 
-impl<T: Num + ScalarValue + SimdLike<Bool = bool>> ScalarNum for T {}
-impl<T: Real + ScalarValue + SimdLike<Bool = bool>> ScalarReal for T {}
-impl<T: Float + ScalarValue + SimdLike<Bool = bool>> ScalarFloat for T {}
-impl<T: Int + ScalarValue + SimdLike<Bool = bool>> ScalarInt for T {}
+impl<T: Num + ScalarValue + SimdLike<Mask = bool>> ScalarNum for T {}
+impl<T: Real + ScalarValue + SimdLike<Mask = bool>> ScalarReal for T {}
+impl<T: Float + ScalarValue + SimdLike<Mask = bool>> ScalarFloat for T {}
+impl<T: Int + ScalarValue + SimdLike<Mask = bool>> ScalarInt for T {}
 
 impl<T: Num + SimdValue> SimdNum for T {}
 impl<T: Real + SimdValue> SimdReal for T {}

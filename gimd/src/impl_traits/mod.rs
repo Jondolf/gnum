@@ -13,4 +13,4 @@ mod simd;
 use crate::SimdElement;
 
 type BackendVector<T, const N: usize> = <T as SimdElement<N>>::Vector;
-type BackendMask<T, const N: usize> = <T as SimdElement<N>>::Mask;
+type BackendMask<T, const N: usize> = <T as SimdElement<N>>::VectorMask;

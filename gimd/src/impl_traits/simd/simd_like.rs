@@ -4,7 +4,7 @@ use gnum::simd::{MaskLike, SimdLike};
 impl<T: SimdElement<N>, const N: usize> SimdLike for Simd<T, N> {
     const LANES: usize = N;
     type Element = T;
-    type Bool = Mask<T, N>;
+    type Mask = Mask<T, N>;
     type Index = Simd<T::IndexElement, N>;
     type Array = [T; N];
 
@@ -44,7 +44,7 @@ impl<T: SimdElement<N>, const N: usize> SimdLike for Simd<T, N> {
 impl<T: SimdElement<N>, const N: usize> SimdLike for Mask<T, N> {
     const LANES: usize = N;
     type Element = bool;
-    type Bool = Self;
+    type Mask = Self;
     type Index = Simd<T::IndexElement, N>;
     type Array = [bool; N];
 
