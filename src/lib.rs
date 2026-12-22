@@ -88,6 +88,7 @@
 //!
 //! - [`SimdLike`] for all SIMD-like and scalar number types
 //! - [`MaskLike`] for a lane-wise generalization of `bool`
+//! - [`OptionLike`] for a lane-wise generalization of [`Option`], implemented by [`SimdOption`]
 //! - [`NumEq`] for a lane-wise generalization of [`PartialEq`]/[`Eq`]
 //! - [`NumOrd`] for a lane-wise generalization of [`PartialOrd`]/[`Ord`]
 //! - [`Select`] for choosing elements from two SIMD-like values using a mask
@@ -269,7 +270,7 @@ pub mod prelude {
         SimdValue, Zero, ops::*,
     };
     pub use crate::simd::{
-        MaskCast, MaskLike, Reduce, ReduceBitwise, Select, SelectIndex, Shuffle4, Shuffle8,
-        SimdLike, Swizzle, Transpose, TransposeRows,
+        MaskCast, MaskLike, OptionLike, Reduce, ReduceBitwise, Select, SelectIndex, Shuffle4,
+        Shuffle8, SimdLike, SimdOption, Swizzle, Transpose, TransposeRows,
     };
 }

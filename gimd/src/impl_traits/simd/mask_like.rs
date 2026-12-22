@@ -1,10 +1,12 @@
 use super::super::BackendMask;
 use crate::{Mask, SimdElement};
-use gnum::simd::MaskLike;
+use gnum::simd::{MaskLike, SimdOption};
 
 impl<T: SimdElement<N>, const N: usize> MaskLike for Mask<T, N> {
     const TRUE: Self = Self(<BackendMask<T, N> as MaskLike>::TRUE);
     const FALSE: Self = Self(<BackendMask<T, N> as MaskLike>::FALSE);
+
+    type Option<U> = SimdOption<U, Self>;
 
     #[inline]
     fn test(&self, index: usize) -> bool {

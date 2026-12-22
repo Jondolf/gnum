@@ -1,4 +1,4 @@
-use crate::simd::MaskLike;
+use crate::simd::{MaskLike, SimdOption};
 use wide::*;
 
 macro_rules! impl_mask_like {
@@ -7,6 +7,8 @@ macro_rules! impl_mask_like {
             impl MaskLike for $simd {
                 const TRUE: Self = Self::splat($true);
                 const FALSE: Self = Self::splat($false);
+
+                type Option<T> = SimdOption<T, Self>;
 
                 #[inline(always)]
                 fn test(&self, index: usize) -> bool {

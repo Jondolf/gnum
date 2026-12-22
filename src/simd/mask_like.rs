@@ -1,5 +1,7 @@
 use core::ops::{BitAnd, BitOr, BitXor, Not};
 
+use super::OptionLike;
+
 /// Base trait for mask-like types used in conditional logic.
 ///
 /// This trait is implemented by `bool` as well as SIMD mask types. It is designed to abstract
@@ -18,6 +20,13 @@ pub trait MaskLike:
 
     /// The false value for this type.
     const FALSE: Self;
+
+    /// The option type for values of type `T` using this mask type.
+    ///
+    /// This is [`Option<T>`] for `bool` and [`SimdOption<T, Self>`] for SIMD mask types.
+    ///
+    /// [`SimdOption<T, Self>`]: crate::simd::SimdOption
+    type Option<T>: OptionLike<T, Bool = Self>;
 
     /// Tests the value of the specified element.
     ///
@@ -68,6 +77,8 @@ pub trait MaskLike:
 impl MaskLike for bool {
     const TRUE: Self = true;
     const FALSE: Self = false;
+
+    type Option<T> = Option<T>;
 
     #[inline(always)]
     fn test(&self, _index: usize) -> bool {

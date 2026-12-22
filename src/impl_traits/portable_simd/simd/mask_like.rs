@@ -1,9 +1,11 @@
-use crate::simd::MaskLike;
+use crate::simd::{MaskLike, SimdOption};
 use core::simd::MaskElement;
 
 impl<T: MaskElement, const N: usize> MaskLike for core::simd::Mask<T, N> {
     const TRUE: Self = Self::splat(true);
     const FALSE: Self = Self::splat(false);
+
+    type Option<U> = SimdOption<U, Self>;
 
     #[inline(always)]
     fn test(&self, index: usize) -> bool {
